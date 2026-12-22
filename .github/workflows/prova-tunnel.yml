@@ -1,0 +1,40 @@
+# Personal test of prova/em_proxy.patch on macOS. Not for upstream.
+name: Prova tunnel
+
+on:
+  push:
+    branches: [prova-iphone]
+    paths: ['prova/**', '.github/workflows/prova-tunnel.yml']
+
+permissions:
+  contents: read
+
+env:
+  EM_PROXY_TAG: v0.9.3
+
+jobs:
+  tunnel-test:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: SideStore/em_proxy
+          ref: ${{ env.EM_PROXY_TAG }}
+          path: em_proxy
+      - name: What a reclaimed socket returns
+        run: cc -Wall -o /tmp/defunct prova/defunct.c && /tmp/defunct
+      - name: Original code fails
+        working-directory: em_proxy
+        run: |
+          git apply --include='tests/*' ../prova/em_proxy.patch
+          if cargo test --test test_rebind -- --nocapture; then echo 'passes without the fix'; exit 1; fi
+          rm tests/test_rebind.rs
+      - name: Test on macOS
+        if: always()
+        working-directory: em_proxy
+        run: |
+          git apply ../prova/em_proxy.patch
+          for i in 1 2 3 4 5; do cargo test --test test_rebind -- --nocapture; done
+

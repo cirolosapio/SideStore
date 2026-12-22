@@ -95,10 +95,10 @@ index 4ca773d..55eabb2 100644
              }
 diff --git a/tests/test_rebind.rs b/tests/test_rebind.rs
 new file mode 100644
-index 0000000..3257cb5
+index 0000000..3c64f55
 --- /dev/null
 +++ b/tests/test_rebind.rs
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,86 @@
 +// A socket reclaimed by iOS while the app is suspended has to be replaced (TN2277)
 +#![cfg(unix)]
 +
@@ -108,7 +108,6 @@ index 0000000..3257cb5
 +use std::{
 +    ffi::CString,
 +    net::UdpSocket,
-+    os::fd::AsRawFd,
 +    sync::mpsc::channel,
 +    time::{Duration, Instant},
 +};
@@ -142,8 +141,22 @@ index 0000000..3257cb5
 +    false
 +}
 +
-+/// Replaces the proxy's socket with /dev/null: every call on it fails from now on
++/// Kills the proxy's socket like iOS does with a suspended app: the descriptor stays open, but
++/// every call on it fails
++#[cfg(target_vendor = "apple")]
 +fn kill_socket() {
++    extern "C" {
++        fn pid_shutdown_sockets(pid: libc::c_int, level: libc::c_int) -> libc::c_int;
++    }
++    const SHUTDOWN_SOCKET_LEVEL_DISCONNECT_ALL: libc::c_int = 2;
++    let ret = unsafe { pid_shutdown_sockets(libc::getpid(), SHUTDOWN_SOCKET_LEVEL_DISCONNECT_ALL) };
++    assert_eq!(ret, 0, "pid_shutdown_sockets: {}", std::io::Error::last_os_error());
++}
++
++/// Elsewhere, replaces the proxy's socket with /dev/null: every call on it fails from now on
++#[cfg(not(target_vendor = "apple"))]
++fn kill_socket() {
++    use std::os::fd::AsRawFd;
 +    let null = std::fs::File::open("/dev/null").unwrap();
 +    for fd in 3..256 {
 +        let mut addr: libc::sockaddr_in = unsafe { std::mem::zeroed() };

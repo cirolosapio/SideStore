@@ -5,6 +5,7 @@ name: Prova iPhone
 on:
   push:
     branches: [prova-iphone]
+    paths-ignore: ['.github/workflows/prova-tunnel.yml', 'prova/defunct.c']
   workflow_dispatch:
 
 permissions:
@@ -18,22 +19,6 @@ env:
   EM_PROXY_TAG: v0.9.3
 
 jobs:
-  tunnel-test:
-    runs-on: macos-15
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
-        with:
-          repository: SideStore/em_proxy
-          ref: ${{ env.EM_PROXY_TAG }}
-          path: em_proxy
-      - name: Test on macOS
-        working-directory: em_proxy
-        run: |
-          git apply ../prova/em_proxy.patch
-          cargo test --test test_rebind -- --nocapture
-
   build:
     runs-on: xcode-27
     timeout-minutes: 45
