@@ -1,0 +1,59 @@
+diff --git i/Sources/Constants.swift w/Sources/Constants.swift
+index 53d3070..076847a 100644
+--- i/Sources/Constants.swift
++++ w/Sources/Constants.swift
+@@ -16,6 +16,12 @@ public enum Constants {
+         public static let headerVersion  = "1.0.1"
+         public static let authApp        = "com.apple.gs.xcode.auth"
+         public static let userAgent      = "AuthKit/1 (Macintosh; OS X 26.6) (com.apple.dt.Xcode/26.0)"
++        // Since 2026-12-25 a sign-in that doesn't say which app it comes from gets -20970
++        public static let clientAppName  = "SideStore"
++        public static let clientBundleID = "com.SideStore.SideStore"
++        public static func serialNumber(_ anisette: String) -> String {
++            anisette.allSatisfy { $0 == "0" } ? "C02000010000" : anisette
++        }
+     }
+ 
+     // https://idmsa.apple.com/appleauth/auth/devices
+diff --git i/Sources/DeveloperPortal/Authentication.swift w/Sources/DeveloperPortal/Authentication.swift
+index 0b8e0f2..10bcfc7 100644
+--- i/Sources/DeveloperPortal/Authentication.swift
++++ w/Sources/DeveloperPortal/Authentication.swift
+@@ -33,6 +33,7 @@ public extension DeveloperPortal {
+             "pbe": false,
+             "prkgen": true,
+             "svct": customHeaders.grandSlam.service,
++            "capp": Constants.GrandSlam.clientAppName,
+             "loc": anisetteData.locale,
+             "X-Apple-Locale": anisetteData.locale,
+             "X-Apple-I-MD": anisetteData.oneTimePassword,
+@@ -40,7 +41,7 @@ public extension DeveloperPortal {
+             "X-Mme-Device-Id": anisetteData.deviceID,
+             "X-Apple-I-MD-LU": anisetteData.localUserID,
+             "X-Apple-I-MD-RINFO": anisetteData.routingInfo,
+-            "X-Apple-I-SRL-NO": anisetteData.serialNumber,
++            "X-Apple-I-SRL-NO": Constants.GrandSlam.serialNumber(anisetteData.serialNumber),
+             "X-Apple-I-Client-Time": anisetteData.clientTime,
+             "X-Apple-I-TimeZone": anisetteData.timeZone
+         ]
+@@ -322,6 +323,9 @@ public extension DeveloperPortal {
+             "X-MMe-Client-Info": anisetteData.clientInfo,
+             "Accept": "*/*",
+             "User-Agent": h.grandSlam.userAgent,
++            "X-Apple-Client-App-Name": Constants.GrandSlam.clientAppName,
++            "X-Apple-I-Client-Bundle-Id": Constants.GrandSlam.clientBundleID,
++            "X-Apple-I-SRL-NO": Constants.GrandSlam.serialNumber(anisetteData.serialNumber),
+             "Connection": "close"
+         ]
+         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
+@@ -914,7 +918,9 @@ public extension DeveloperPortal {
+             "X-MMe-Client-Info": a.clientInfo,
+             "X-Apple-I-MD-LU": a.localUserID,
+             "X-Apple-I-MD-RINFO": a.routingInfo,
+-            "X-Apple-I-SRL-NO": a.serialNumber,
++            "X-Apple-I-SRL-NO": Constants.GrandSlam.serialNumber(a.serialNumber),
++            "X-Apple-Client-App-Name": Constants.GrandSlam.clientAppName,
++            "X-Apple-I-Client-Bundle-Id": Constants.GrandSlam.clientBundleID,
+             "X-Apple-I-Client-Time": a.clientTime,
+             "X-Apple-Locale": a.locale,
+             "X-Apple-I-TimeZone": a.timeZone,

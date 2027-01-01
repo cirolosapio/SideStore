@@ -1,5 +1,5 @@
 # Our build of SideStore: the official develop plus the reset, -29004 and app copies changes, and
-# em_proxy with prova/em_proxy.patch. Not for upstream. The branch takes in develop every Wednesday.
+# em_proxy and SideSign with the patches in prova/. Not for upstream. The branch takes in develop every Wednesday.
 # Only on GitHub's runners, free for a public repository: a self-hosted one would be open to anyone's
 # pull requests.
 name: SideStore nostro
@@ -59,6 +59,8 @@ jobs:
           open(p, 'w').write(s)
           PY
           git -C Dependencies/minimuxer diff
+      - name: Say which app signs in (-20970)
+        run: git -C Dependencies/SideSign apply "$PWD/prova/sidesign.patch"
       - name: Build
         run: |
           VERSION="$(python3 scripts/ci/workflow.py get-marketing-version)-prova.${{ github.run_number }}+$(git rev-parse --short HEAD)"
