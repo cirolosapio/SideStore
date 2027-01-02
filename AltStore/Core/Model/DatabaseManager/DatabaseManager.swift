@@ -382,6 +382,8 @@ public class DatabaseManager: @unchecked Sendable
                 installedApp.expirationDate = cachedExpirationDate
             }
             
+            InstalledApp.storeHasUpdate(in: context)
+            
             try context.save()
         }
         

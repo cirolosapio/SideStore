@@ -356,6 +356,23 @@ public extension InstalledApp
         return NSFetchRequest<InstalledApp>(entityName: "InstalledApp")
     }
     
+    /// `hasUpdate` is computed, but a fetch request can only filter by the value stored in the database, and nothing else writes it:
+    /// without this, My Apps and the update notifications never find an update. Call it whenever versions may have changed.
+    class func storeHasUpdate(in context: NSManagedObjectContext)
+    {
+        let key = #keyPath(InstalledApp.hasUpdate)
+        for installedApp in InstalledApp.all(in: context)
+        {
+            let hasUpdate = installedApp.hasUpdate
+            guard installedApp.primitiveValue(forKey: key) as? Bool != hasUpdate else { continue }
+            
+            debugLog("[InstalledApp] \(installedApp.bundleIdentifier) \(installedApp.version): hasUpdate is now \(hasUpdate)")
+            installedApp.willChangeValue(forKey: key)
+            installedApp.setPrimitiveValue(hasUpdate, forKey: key)
+            installedApp.didChangeValue(forKey: key)
+        }
+    }
+    
     class func supportedUpdatesFetchRequest() -> NSFetchRequest<InstalledApp> 
     {
         let fetchRequest = InstalledApp.fetchRequest() as NSFetchRequest<InstalledApp>

@@ -328,6 +328,19 @@ final class AppManager: ObservableObject, @unchecked Sendable
                     debugLog("Failed to save managedObjectContext in fetchSources: \(error.localizedDescription)")
                 }
                 
+                // In a new context, to see the versions as they were merged in the database.
+                let updatesContext = DatabaseManager.shared.persistentContainer.newBackgroundContext()
+                updatesContext.performAndWait {
+                    InstalledApp.storeHasUpdate(in: updatesContext)
+                    do {
+                        if updatesContext.hasChanges {
+                            try updatesContext.save()
+                        }
+                    } catch {
+                        debugLog("Failed to store the available updates: \(error.localizedDescription)")
+                    }
+                }
+                
                 if !errors.isEmpty {
                     let sourcesSet = Set(sourceData.compactMap { managedObjectContext.object(with: $0.objectID) as? Source })
                     completionHandler(.failure(.init(sources: sourcesSet, errors: errors, context: managedObjectContext)))
