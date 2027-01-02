@@ -13,12 +13,12 @@
       "tintColor": "A405FA",
       "versions": [
         {
-          "version": "0.7.0-prova.202701021320+4e3a949",
-          "date": "2027-01-02T13:28:29Z",
-          "localizedDescription": "L'account resta collegato dopo l'aggiornamento dall'iPhone. Le app si rinnovano da sole.",
-          "downloadURL": "https://github.com/cirolosapio/SideStore/releases/download/0.7.0-prova.4/SideStore.ipa",
-          "size": 30995403,
-          "sha256": "3c75dd60c72c3484fde6c475c6dc63cb74c7c26ba1757083403462e2d67b200c",
+          "version": "0.7.0-prova.202701021349+f54da0e",
+          "date": "2027-01-02T13:57:45Z",
+          "localizedDescription": "Gli aggiornamenti compaiono da soli in My Apps. Niente più domanda «Keep App Extensions» a ogni installazione.",
+          "downloadURL": "https://github.com/cirolosapio/SideStore/releases/download/0.7.0-prova.5/SideStore.ipa",
+          "size": 30995739,
+          "sha256": "d015ded886953b8ba93cfcfad907a99d493e230c3fb400430c3c83111a74a5b2",
           "minOSVersion": "15.0"
         }
       ]
