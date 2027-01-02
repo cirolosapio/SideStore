@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "SideStore nostra",
+  "identifier": "com.SideStore.SideStore",
+  "sourceURL": "https://raw.githubusercontent.com/cirolosapio/SideStore/salotto/prova/catalogo.json",
+  "apps": [
+    {
+      "name": "SideStore",
+      "bundleIdentifier": "com.SideStore.SideStore",
+      "developerName": "SideStore Team, build non ufficiale",
+      "localizedDescription": "SideStore con il rinnovo automatico e le nostre correzioni. Non è la versione ufficiale.",
+      "iconURL": "https://sidestore.io/apps-v2.json/apps/sidestore/icon.png",
+      "tintColor": "A405FA",
+      "versions": [
+        {
+          "version": "0.7.0-prova.202701021246+f29eabe",
+          "date": "2027-01-02T12:55:23Z",
+          "localizedDescription": "Si rinnova da sola e si aggiorna dal nostro catalogo.",
+          "downloadURL": "https://github.com/cirolosapio/SideStore/releases/download/0.7.0-prova.3/SideStore.ipa",
+          "size": 30995327,
+          "sha256": "3a522c9cf5b31d41d9db9c73627489d0f98b8c48ed96e8b3a87ae7b170ae6449",
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
