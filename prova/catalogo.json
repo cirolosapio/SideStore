@@ -13,12 +13,12 @@
       "tintColor": "A405FA",
       "versions": [
         {
-          "version": "0.7.0-prova.202701021246+f29eabe",
-          "date": "2027-01-02T12:55:23Z",
-          "localizedDescription": "Si rinnova da sola e si aggiorna dal nostro catalogo.",
-          "downloadURL": "https://github.com/cirolosapio/SideStore/releases/download/0.7.0-prova.3/SideStore.ipa",
-          "size": 30995327,
-          "sha256": "3a522c9cf5b31d41d9db9c73627489d0f98b8c48ed96e8b3a87ae7b170ae6449",
+          "version": "0.7.0-prova.202701021320+4e3a949",
+          "date": "2027-01-02T13:28:29Z",
+          "localizedDescription": "L'account resta collegato dopo l'aggiornamento dall'iPhone. Le app si rinnovano da sole.",
+          "downloadURL": "https://github.com/cirolosapio/SideStore/releases/download/0.7.0-prova.4/SideStore.ipa",
+          "size": 30995403,
+          "sha256": "3c75dd60c72c3484fde6c475c6dc63cb74c7c26ba1757083403462e2d67b200c",
           "minOSVersion": "15.0"
         }
       ]
