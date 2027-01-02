@@ -38,7 +38,9 @@ public enum AppConstants {
     public enum Sources {
         public static let fetchTimeout: TimeInterval  = 3.0
         public static let defaultSourcesURL           = URL(string: "https://sidestore.io/default-sources")!
-        public static let sideStoreCommunitySourceURL = URL(string: "https://sidestore.io/apps-v2.json/")!
+        // Our catalogue: the official one would replace this build with one that lacks our changes.
+        public static let sideStoreCommunitySourceURL = URL(string: "https://raw.githubusercontent.com/cirolosapio/SideStore/salotto/prova/catalogo.json")!
+        public static let officialSourceURL           = URL(string: "https://sidestore.io/apps-v2.json/")!
         public static let sideStoreFallbackIconURL    = URL(string: "https://sidestore.io/apps-v2.json/apps/sidestore/icon.png")!
         public static let sideStoreWebsite            = URL(string: "https://sidestore.io")!
     }

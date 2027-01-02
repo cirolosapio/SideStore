@@ -222,6 +222,20 @@ public class DatabaseManager: @unchecked Sendable
             else
             {
                 altStoreSource = Source.makeAltStoreSource(in: context)
+                
+                // Installed before we had our own catalogue: the installed SideStore is tied to the official source and would
+                // keep getting its updates. Tie it to ours, then drop the official one with its versions and news.
+                if let officialID = try? Source.sourceID(from: AppConstants.Sources.officialSourceURL),
+                   let officialSource = Source.first(satisfying: NSPredicate(format: "%K == %@", #keyPath(Source.identifier), officialID), in: context)
+                {
+                    let ownStoreApp = StoreApp.makeAltStoreApp(version: localAppBundle.version, buildVersion: nil, in: context)
+                    ownStoreApp.source = altStoreSource
+                    
+                    let officialStoreApp = officialSource.apps.first { $0.bundleIdentifier == StoreApp.altstoreAppID }
+                    officialStoreApp?.installedApp?.storeApp = ownStoreApp
+                    
+                    context.delete(officialSource)
+                }
             }
             
             // Make sure to always update source URL to be current.

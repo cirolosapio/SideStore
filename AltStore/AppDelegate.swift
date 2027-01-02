@@ -127,6 +127,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         // Register default settings before doing anything else.
         UserDefaults.registerDefaults()
         BackgroundServiceManager.ensureBackgroundServicesStarted()
+        AutoRefreshManager.shared.registerBackgroundTasks()
+        AutoRefreshManager.shared.scheduleBackgroundTasks()
         syncMinimuxerBackendFromUserDefaults()
 
         SideStoreLogging.setLogging(UserDefaults.standard.isSideStoreVerboseLoggingEnabled)
@@ -192,6 +194,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
                 // Perform one-time maintenance tasks after database is started
                 await MaintenanceManager.shared.performMaintenanceIfNeeded()
+                
+                AutoRefreshManager.shared.startPeriodicChecks()
             }
             catch
             {

@@ -35,10 +35,12 @@ final class ScheduleExpirationWarningNotificationOperation: BaseStandaloneOperat
             expirationDate = installedApp.expirationDate
         }
 
+        // Apps are renewed automatically (AutoRefreshManager), and every renewal moves these forward:
+        // they only appear when it didn't work.
         let milestones: [(id: String, timeBeforeExp: TimeInterval, title: String, body: String)] = [
-            ("24h", 24 * 60 * 60, "SideStore Expiring Soon", "SideStore will expire in 24 hours. Open the app and refresh it to prevent it from expiring."),
-            ("6h",   6 * 60 * 60, "SideStore Expiring Extremely Soon", "SideStore will expire in 6 hours! Refresh now to prevent expiration."),
-            ("0h",   0,           "SideStore Expired", "SideStore has expired. Please refresh or reinstall the app.")
+            ("24h", 24 * 60 * 60, "SideStore scade tra 24 ore", "Il rinnovo automatico non è riuscito. Accendi WireGuard e apri SideStore: ci riprova subito."),
+            ("6h",   6 * 60 * 60, "SideStore scade tra 6 ore", "Accendi WireGuard e apri SideStore: il rinnovo parte da solo."),
+            ("0h",   0,           "SideStore è scaduto", "Va reinstallato dal PC: i dati restano.")
         ]
 
         let allIdentifiers = milestones.map { "\(AppManager.expirationWarningNotificationID).\($0.id)" }

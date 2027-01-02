@@ -7,6 +7,8 @@ name: SideStore nostro
 on:
   push:
     branches: [salotto]
+    # The catalogue is written after the build it describes
+    paths-ignore: [prova/catalogo.json]
   workflow_dispatch:
 
 permissions:
@@ -67,6 +69,9 @@ jobs:
           python3 scripts/ci/workflow.py set-marketing-version "$VERSION"
           python3 scripts/ci/workflow.py build
           grep -q "EMP socket rebound" -r SideStore.xcarchive/Products/Applications/SideStore.app
+          app=SideStore.xcarchive/Products/Applications/SideStore.app
+          [ "$(plutil -extract BGTaskSchedulerPermittedIdentifiers.0 raw "$app/Info.plist")" = com.SideStore.SideStore.renew ]
+          grep -q "cirolosapio/SideStore/salotto/prova/catalogo.json" -r "$app"
           mv SideStore.ipa SideStore-prova.ipa
           shasum -a 256 SideStore-prova.ipa
       - uses: actions/upload-artifact@v7

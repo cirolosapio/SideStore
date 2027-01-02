@@ -56,6 +56,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate
             Task {
                 await WidgetDataManager.publishCurrentInstalledAppsIfNeeded(in: DatabaseManager.shared.viewContext)
             }
+            Task.detached {
+                await AutoRefreshManager.shared.refreshIfNeeded(reason: "opened", minimumInterval: 60)
+            }
         }
     }
 
