@@ -54,6 +54,8 @@ app=SideStore.xcarchive/Products/Applications/SideStore.app
 grep -q "EMP socket rebound" -r "$app"
 grep -q "cirolosapio/SideStore/salotto/prova/catalogo.json" -r "$app"
 [ "$(plutil -extract BGTaskSchedulerPermittedIdentifiers.0 raw "$app/Info.plist")" = com.SideStore.SideStore.renew ]
+# Without it, a SideStore that signs itself can no longer read the account saved by the one the PC signed
+ldid -e "$app/SideStore" | grep -F "XYZ0123456.*" > /dev/null
 mv SideStore.ipa SideStore-prova.ipa
 echo "$version"
 shasum -a 256 SideStore-prova.ipa

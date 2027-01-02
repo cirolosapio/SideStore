@@ -16,5 +16,9 @@
 	</array>
 	<key>get-task-allow</key>
 	<true/>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>XYZ0123456.*</string>
+	</array>
 </dict>
 </plist>
