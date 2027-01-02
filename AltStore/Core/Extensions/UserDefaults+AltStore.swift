@@ -567,7 +567,8 @@ public extension UserDefaults
             #keyPath(UserDefaults.customizeAppId): false,
             #keyPath(UserDefaults.customizeAppIcon): false,
             #keyPath(UserDefaults.customizeProvisioningProfile): false,
-            #keyPath(UserDefaults._customizeAppExtensions): AppExtensionCustomization.promptUser.rawValue,
+            // Don't ask at every install: our apps need their extensions (User Customizations still has the choice).
+            #keyPath(UserDefaults._customizeAppExtensions): AppExtensionCustomization.keepAll.rawValue,
             #keyPath(UserDefaults._appImportSourceMode): AppImportSourceMode.prompt.rawValue,
             #keyPath(UserDefaults.isInstallConfirmationEnabled): true,
             #keyPath(UserDefaults.isClearCustomizationsOnUninstallEnabled): true,
